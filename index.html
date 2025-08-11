@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Good Samaritan - Second Chance Circle</title>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            /* Vibrant Color Palette */
+            --primary-color: #FF6B6B; /* Coral Red */
+            --secondary-color: #4ECDC4; /* Teal */
+            --accent-color: #FFCD3F; /* Sunshine Yellow */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --background-light: #f9f9f9;
+            --background-dark: #2c3e50; /* Dark Blue Gray */
+            --button-hover: #e65c5c;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow-light);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        nav {
+            background-color: var(--background-dark);
+            padding: 0.8rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0 10px;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: #fff;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px var(--shadow-light);
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background-color: var(--background-light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px var(--shadow-light);
+            border-color: var(--secondary-color);
+        }
+
+        .category-card iconify-icon {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: block; /* Ensures centering */
+            width: 100%;
+        }
+
+        .category-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        button:hover {
+            background-color: var(--button-hover);
+        }
+
+        .form-section {
+            display: none; /* Hidden by default */
+            padding-top: 2rem;
+        }
+
+        .form-section.active {
+            display: block; /* Show when active */
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="tel"],
+        form textarea,
+        form select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .poster-preview {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--background-light);
+            border-radius: var(--border-radius);
+            box-shadow: inset 0 0 10px var(--shadow-light);
+        }
+
+        .poster-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .poster-preview h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .poster-preview p {
+            font-style: italic;
+            color: #555;
+        }
+
+        footer {
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 1rem;
+            }
+            nav a {
+                padding: 0.6rem 1rem;
+                margin: 0 5px;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Good Samaritan</h1>
+        <p>"Second Chance Circle"</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#app">App</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main class="container">
+        <section id="home" class="section">
+            <h2>Welcome to The Good Samaritan App 👋</h2>
+            <p style="text-align: center; font-size: 1.1rem; color: #555;">
+                Connecting hearts and reuniting what's lost with its rightful owner. Whether it's a cherished item, a missing loved one, or reporting an incident, we empower communities to act with kindness.
+            </p>
+            <div style="text-align: center;">
+                <button onclick="document.getElementById('app').scrollIntoView({ behavior: 'smooth' });">Start Your Search or Report</button>
+            </div>
+            
+        </section>
+
+        <hr>
+
+        <section id="app" class="section">
+            <h2>What would you like to do? 🤔</h2>
+            <div id="app-root"></div>
+        </section>
+
+        <hr>
+
+        <section id="about" class="section">
+            <h2>Our Mission 💖</h2>
+            <p>
+                The Good Samaritan app is built on the principle of community spirit and mutual aid. We believe in harnessing the power of technology to facilitate acts of kindness, making it easier for people to connect, share information, and help each other in times of need. From reuniting lost pets with their families to helping find missing persons, our platform is designed to make a tangible difference.
+            </p>
+            <p>
+                Our "Second Chance Circle" slogan embodies our commitment to giving lost items and connections another opportunity to be found. Every report, every share, and every successful reunion strengthens our circle of compassion.
+            </p>
+        </section>
+
+        <hr>
+
+        <section id="contact" class="section">
+            <h2>Get in Touch 📧</h2>
+            <p style="text-align: center;">Have questions, feedback, or need support? We'd love to hear from you!</p>
+            <form>
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 The Good Samaritan App. All rights reserved. | "Second Chance Circle"</p>
+    </footer>
+
+    <script type="text/babel">
+        // Basic React Components
+        const App = () => {
+            const [activeCategory, setActiveCategory] = React.useState(null);
+
+            const handleCategoryClick = (category) => {
+                setActiveCategory(category);
+                // In a real app, this would trigger loading of specific forms/data
+            };
+
+            const handleShare = (details) => {
+                console.log("Simulating Share API call for:", details);
+                alert("Share function initiated! (In a real app, this would open sharing options)");
+                // This is where you'd integrate with navigator.share() or social media SDKs
+            };
+
+            const handleLocationVerification = (location) => {
+                console.log("Simulating Location Verification for:", location);
+                alert("Location verified! (In a real app, this would use geolocation APIs)");
+                // Integrate with Geolocation API or mapping services
+            };
+
+            const handleGeneratePoster = (item) => {
+                console.log("Generating poster for:", item);
+                // In a real app, this would involve canvas manipulation or server-side image generation
+                return (
+                    <div className="poster-preview">
+                        <h3>Potential Poster for Sharing! 📢</h3>
+                        <img src={item.imageUrl} alt={item.name} />
+                        <p><strong>Missing:</strong> {item.name}</p>
+                        <p><strong>Description:</strong> {item.description}</p>
+                        <p><strong>Last Seen:</strong> {item.lastSeen}</p>
+                        <p style={{color: 'var(--primary-color)', fontWeight: 'bold'}}>If Found, Contact: {item.contact}</p>
+                        <button onClick={() => handleShare(`Missing: ${item.name}, ${item.description}`)}>Share Poster Now!</button>
+                    </div>
+                );
+            };
+
+            return (
+                <div>
+                    <div className="category-grid">
+                        <div className="category-card" onClick={() => handleCategoryClick('find')}>
+                            <iconify-icon icon="mingcute:search-line"></iconify-icon>
+                            <h3>Find Someone or Something</h3>
+                            <p>Report a missing person, lost pet, car, wallet, ID, or any other valuable item. Help us reunite them!</p>
+                        </div>
+                        <div className="category-card" onClick={() => handleCategoryClick('report')}>
+                            <iconify-icon icon="mingcute:hand-heart-line"></iconify-icon>
+                            <h3>Report Found Item / Incident</h3>
+                            <p>Have you found an item, witnessed an incident, or want to report something important? Let us know.</p>
+                        </div>
+                    </div>
+
+                    {activeCategory === 'find' && (
+                        <div id="findForm" className="form-section active">
+                            <h2>Find Someone or Something Form</h2>
+                            <form onSubmit={(e) => { e.preventDefault(); alert('Find Request Submitted!'); handleLocationVerification('User location for find'); handleGeneratePoster({name: 'Missing Wallet', description: 'Brown leather wallet with ID', lastSeen: 'Park bench', contact: 'user@example.com', imageUrl: 'https://images.unsplash.com/photo-1549419137-0104dd260193?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=400'}); }}>
+                                <label htmlFor="findType">What are you looking for?</label>
+                                <select id="findType" name="findType" required>
+                                    <option value="">Select Category</option>
+                                    <option value="person">Missing Person / Old Friend</option>
+                                    <option value="item">Lost Item (Wallet, ID, Phone, etc.)</option>
+                                    <option value="vehicle">Missing Vehicle (Car, Bike)</option>
+                                    <option value="pet">Lost Pet</option>
+                                    <option value="other">Other</option>
+                                </select>
+
+                                <label htmlFor="findDescription">Description (e.g., details about person, item features, last seen):</label>
+                                <textarea id="findDescription" name="findDescription" required></textarea>
+
+                                <label htmlFor="findLastSeenLocation">Last Known Location / Where it was lost:</label>
+                                <input type="text" id="findLastSeenLocation" name="findLastSeenLocation" placeholder="E.g., Central Park, Main Street" required />
+
+                                <label htmlFor="findContact">Your Contact Email/Phone:</label>
+                                <input type="text" id="findContact" name="findContact" required />
+
+                                <button type="submit">Submit Find Request</button>
+                            </form>
+                            {/* Example of a generated poster if an item was simulated as found/reported */}
+                        </div>
+                    )}
+
+                    {activeCategory === 'report' && (
+                        <div id="reportForm" className="form-section active">
+                            <h2>Report Found Item or Incident Form</h2>
+                            <form onSubmit={(e) => { e.preventDefault(); alert('Report Submitted!'); handleLocationVerification('User location for report'); }}>
+                                <label htmlFor="reportType">What are you reporting?</label>
+                                <select id="reportType" name="reportType" required>
+                                    <option value="">Select Category</option>
+                                    <option value="foundItem">Found Item</option>
+                                    <option value="incident">Incident / Accident</option>
+                                    <option value="witness">Witnessed Something</option>
+                                    <option value="other">Other</option>
+                                </select>
+
+                                <label htmlFor="reportDescription">Description (e.g., details of item, incident):</label>
+                                <textarea id="reportDescription" name="reportDescription" required></textarea>
+
+                                <label htmlFor="reportLocation">Location where found/incident occurred:</label>
+                                <input type="text" id="reportLocation" name="reportLocation" placeholder="E.g., Corner of Elm St & Oak Ave" required />
+
+                                <label htmlFor="reportContact">Your Contact Email/Phone (Optional, for follow-up):</label>
+                                <input type="text" id="reportContact" name="reportContact" />
+
+                                <button type="submit">Submit Report</button>
+                            </form>
+                        </div>
+                    )}
+                    {activeCategory === 'find' && (
+                        <div id="posterExample">
+                            {handleGeneratePoster({name: 'Vintage Watch', description: 'Gold watch with leather strap, engraved initials "J.D."', lastSeen: 'Coffee shop', contact: 'john.doe@email.com', imageUrl: 'https://images.unsplash.com/photo-1523275335684-c51928929e46?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600'})}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('app-root'));
+
+        // Basic scroll to section functionality for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Conceptual Share API - In a real app, this would use Web Share API or platform-specific methods
+        async function conceptualShareAPI(data) {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: data.title || 'The Good Samaritan App',
+                        text: data.text || 'Check out this post on The Good Samaritan App!',
+                        url: data.url || window.location.href,
+                    });
+                    console.log('Content shared successfully');
+                } catch (error) {
+                    console.error('Error sharing:', error);
+                }
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                console.log('Web Share API not supported. Data to share:', data);
+                // You'd implement a custom sharing modal or direct links here
+            }
+        }
+
+        // Conceptual Location Verification - In a real app, this would use Geolocation API
+        function conceptualLocationVerification() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        console.log('Location verified:', position.coords.latitude, position.coords.longitude);
+                    },
+                    (error) => {
+                        console.error('Error getting location:', error.message);
+                    }
+                );
+            } else {
+                console.log('Geolocation not supported by this browser.');
+            }
+        }
+    </script>
+</body>
+</html>

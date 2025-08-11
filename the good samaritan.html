@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Good Samaritan | Second Chance Circle</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #f7b733;
+            --background-light: #f0f2f5;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background-light);
+            color: var(--text-dark);
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-image: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .slogan {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .cta-buttons {
+            margin-top: 30px;
+        }
+
+        .cta-buttons button {
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Basic React components using ES6 modules concept
+        const { useState, useEffect } = React;
+
+        const App = () => {
+            const [view, setView] = useState('landing'); // 'landing', 'find', 'report'
+
+            const renderView = () => {
+                switch (view) {
+                    case 'find':
+                        return <FindPage />;
+                    case 'report':
+                        return <ReportPage />;
+                    default:
+                        return <LandingPage setView={setView} />;
+                }
+            };
+
+            return (
+                <div>
+                    {renderView()}
+                </div>
+            );
+        };
+
+        const LandingPage = ({ setView }) => {
+            return (
+                <header>
+                    <div className="container">
+                        <h1>The Good Samaritan</h1>
+                        <p className="slogan">Second Chance Circle</p>
+                        <p>A community-driven platform for lost and found items, people, and pets.</p>
+                        <div className="cta-buttons">
+                            <button onClick={() => setView('find')}>Find Someone/Something</button>
+                            <button onClick={() => setView('report')}>Report Found</button>
+                        </div>
+                    </div>
+                </header>
+            );
+        };
+
+        const FindPage = () => {
+            // This is where you would build the UI for finding items
+            const [items, setItems] = useState([]);
+            const [searchQuery, setSearchQuery] = useState('');
+
+            // Example of a fetch call to a hypothetical API
+            useEffect(() => {
+                const fetchItems = async () => {
+                    // This would be your API endpoint
+                    // const response = await fetch('/api/missing');
+                    // const data = await response.json();
+                    // setItems(data);
+                    
+                    // Mock data for demonstration
+                    setItems([
+                        { id: 1, title: 'Lost Wallet', description: 'Brown leather wallet near Central Park.', image: 'https://source.unsplash.com/random/400x300?wallet', location: 'New York' },
+                        { id: 2, title: 'Missing Cat', description: 'Orange tabby named "Garfield" missing since yesterday.', image: 'https://source.unsplash.com/random/400x300?cat', location: 'Queens' }
+                    ]);
+                };
+                fetchItems();
+            }, []);
+
+            return (
+                <div className="container">
+                    <h2>Find Someone or Something</h2>
+                    <input 
+                        type="text" 
+                        placeholder="Search for an item or person..." 
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    <div className="item-list">
+                        {items
+                            .filter(item => item.title.toLowerCase().includes(searchQuery.toLowerCase()))
+                            .map(item => (
+                                <div key={item.id} className="item-card">
+                                    <img src={item.image} alt={item.title} />
+                                    <h3>{item.title}</h3>
+                                    <p>{item.description}</p>
+                                    <p>Location: {item.location}</p>
+                                    <button>Contact Finder</button>
+                                </div>
+                            ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const ReportPage = () => {
+            // This is where you would build the UI for reporting found items
+            // Including a form with fields for item name, description, location, and an image upload
+            return (
+                <div className="container">
+                    <h2>Report a Found Item</h2>
+                    <form>
+                        <label>Item Name:</label>
+                        <input type="text" />
+                        <label>Description:</label>
+                        <textarea></textarea>
+                        <label>Image:</label>
+                        <input type="file" />
+                        <button type="submit">Submit</button>
+                    </form>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
